@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fcf7ed">
+<title>Суффиксы глаголов · ЕГЭ 11</title>
+<meta name="description" content="Выбирайте суффиксы -ова-, -ева-, -ыва-, -ива-, -ва́-. Проверяйте гласные и запоминайте исключения с помощью мультфильма.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Суффиксы глаголов · ЕГЭ 11">
+<meta property="og:description" content="Три подсказки, 83 карточки, мультфильм о десяти исключениях и задания в формате ЕГЭ.">
+<meta property="og:url" content="https://lianta9265.github.io/ova-eva-iva-yva-va/">
+<meta property="og:image" content="https://lianta9265.github.io/ova-eva-iva-yva-va/cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="600"><meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://lianta9265.github.io/ova-eva-iva-yva-va/cover.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="art.webp" as="image"><link rel="preload" href="parasol.webp" as="image"><link rel="stylesheet" href="design.css"></head>
+<body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-7-2-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+<symbol id="film" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path fill="currentColor" stroke="none" d="M10 8l6 4-6 4z"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.5 7 .9-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-.9Z"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/></symbol>
+<symbol id="on" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9q3 3 0 6M19 6q6 6 0 12"/></symbol>
+<symbol id="off" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></symbol>
+<symbol id="tip" viewBox="0 0 24 24"><path d="M9 17C9 14 5 14 5 9a7 7 0 0 1 14 0c0 5-4 5-4 8Zm1 4h4"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="m7 19-4-6q0-3 3-1l3 3V5a2 2 0 0 1 4 0v6-2q8 0 8 4v4l-2 5h-9ZM3 5l2 1m0-5 1 2"/></symbol>
+</defs></svg>
+<main>
+<header><button class="brand" onclick="homePage()" aria-label="На главную"><img src="icon.svg" alt=""><span id="brand">Русский язык</span></button>
+<nav><button onclick="memo()"><svg><use href="#book"/></svg>Памятка</button>
+<button onclick="exceptions()"><svg><use href="#star"/></svg>Исключения</button>
+<button class="cinema" onclick="movie()"><svg><use href="#film"/></svg>Мультфильм</button>
+<button id="sound" onclick="soundToggle()"></button></nav></header>
+<div id="main"></div>
+<div id="storage" hidden>Браузер отключил сохранение. Прогресс доступен до закрытия страницы.</div>
+</main>
+<dialog id="modal" aria-labelledby="title"><div id="bar"><h2 id="title"></h2><button class="icon" aria-label="Закрыть" onclick="closeModal()"><svg><use href="#close"/></svg></button></div><div id="content"></div></dialog>
+<script src="bank.js"></script><script src="trainer.js"></script>
+</body></html>
