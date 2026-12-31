@@ -11,7 +11,18 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="600"><meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://lianta9265.github.io/ova-eva-iva-yva-va/cover.jpg">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="art.webp" as="image"><link rel="preload" href="parasol.webp" as="image"><link rel="stylesheet" href="design.css"></head>
+<link rel="preload" href="art.webp" as="image"><link rel="preload" href="parasol.webp" as="image"><link rel="stylesheet" href="design.css"><style>
+#hard-words{color:#562944;background:linear-gradient(#ffdf8d,#ffc35b);box-shadow:inset 0 1px 0 #fff5c5,0 3px 0 #d99736;font-size:1rem;gap:.36em;padding:9px 14px;line-height:1.24}
+#hard-words svg{width:1.13em;height:1.13em}
+.hard-pair{display:inline-grid;text-align:left;line-height:1.38;gap:3px}
+.hard-pair b{color:#006459;background:#c6f6e6;border-radius:4px}
+.hard-pair>span+span{color:#69446a;font-weight:400}
+@media(max-width:1110px){#hard-words{font-size:.92rem;padding:7px 10px;max-width:151px}#hard-words svg{display:none}}
+@media(max-width:970px){header:has(#hard-words){flex-wrap:wrap;justify-content:space-evenly;row-gap:7px}}
+@media(max-width:790px){#hard-words{max-width:none;font-size:.94rem}header:has(#hard-words) nav{flex-basis:100%;justify-content:space-evenly}}
+@media(max-width:560px){#hard-words{font-size:.84rem;max-width:42%;padding:5px 7px}header:has(#hard-words) .brand{font-size:1rem;gap:4px;max-width:54%;line-height:1.14}header:has(#hard-words) .brand img{width:30px}.hard-pair{font-size:.94rem;text-align:center}}
+</style>
+</head>
 <body>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-7-2-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
@@ -28,6 +39,7 @@
 </defs></svg>
 <main>
 <header><button class="brand" onclick="homePage()" aria-label="На главную"><img src="icon.svg" alt=""><span id="brand">Русский язык</span></button>
+<button id="hard-words" hidden type="button"><svg aria-hidden="true"><use href="#star"/></svg>Особо сложные слова</button>
 <nav><button onclick="memo()"><svg><use href="#book"/></svg>Памятка</button>
 <button onclick="exceptions()"><svg><use href="#star"/></svg>Исключения</button>
 <button class="cinema" onclick="movie()"><svg><use href="#film"/></svg>Мультфильм</button>
@@ -37,4 +49,78 @@
 </main>
 <dialog id="modal" aria-labelledby="title"><div id="bar"><h2 id="title"></h2><button class="icon" aria-label="Закрыть" onclick="closeModal()"><svg><use href="#close"/></svg></button></div><div id="content"></div></dialog>
 <script src="bank.js"></script><script src="trainer.js"></script>
+<!-- Самостоятельный блок. Первые шесть уровней и номера их карточек сохраняются. -->
+<script>
+(() => {
+  'use strict';
+  const title = 'Особо сложные слова';
+  const mode = levels.length;
+  const start = bank.length;
+  add(1, `отвЕдывать|отвЕдываю|каждый раз новое блюдо
+развЕдывать|развЕдываю|путь через перевал
+навЕдываться|навЕдываюсь|к друзьям по выходным
+довЕдываться|довЕдываюсь|у соседей о новостях (устар.)
+провЕдывать|провЕдываю|бабушку по воскресеньям`);
+  add(0, `завЕдовать|завЕдую|школьной библиотекой
+проповЕдовать|проповЕдую|идею ненасилия
+исповЕдовать|исповЕдую|принципы гуманизма
+заповЕдовать|заповЕдую|потомкам беречь родную землю`);
+  add(2, 'почивАть|почИть|на лаврах');
+  const special = bank.slice(start);
+  for (const word of ['размежевать','опаздывать','потчевать','корчевать','перелицевать','окольцевать']) {
+    special.push(by(word));
+  }
+  levels.push([title, ids(special)]);
+
+  // В новом наборе первым идёт сопоставление видов. Повтор ошибок не меняем.
+  const standardFresh = fresh;
+  fresh = function(m, custom) {
+    const next = standardFresh(m, custom);
+    if (m === mode && !custom) {
+      const pos = next.order.indexOf(start);
+      [next.order[0], next.order[pos]] = [next.order[pos], next.order[0]];
+    }
+    return next;
+  };
+
+  // В возвратных формах -сь стоит после -ю и не входит в суффикс.
+  const standardExplanation = explanation;
+  const reflexive = w => w.id >= start && w.clue.endsWith('юсь');
+  explanation = function(w) {
+    if (!reflexive(w)) return standardExplanation(w);
+    const form = {...w, clue: w.clue.slice(0,-2)};
+    return standardExplanation(form)
+      .replace('я '+accent(form.clue)+'.', 'я '+accent(w.clue)+'.')
+      .replace('</span>ю</span>', '</span>юсь</span>');
+  };
+  const standardDetail = detail;
+  const pairs = {
+    'отведывать':['отве́дать','отве́даю'],
+    'проведывать':['прове́дать','прове́даю'],
+    'разведывать':['разве́дать','разве́даю'],
+    'наведываться':['наве́даться','наве́даюсь'],
+    'доведываться':['дове́даться','дове́даюсь']
+  };
+  detail = function(w) {
+    if (w.id < start) return standardDetail(w);
+    const pair = pairs[w.word];
+    if (pair) {
+      const end = reflexive(w) ? 'юсь' : 'ю';
+      const stem = accent(w.raw.slice(0,w.pos));
+      return '<span class="hard-pair"><span>Что делать? '+stem+'<b>ыва</b>'+w.word.slice(w.pos+3)+
+        ' — я '+stem+'<b>ыва</b>'+end+'</span><span>Что сделать? '+pair[0]+' — я '+pair[1]+'</span></span>';
+    }
+    if (w.word === 'почивать') return 'Я почива́ю. Убираем <b>-ва́-</b> и получаем <b>почи́ть</b>. Пишем <b>И</b>.';
+    return standardDetail(w);
+  };
+
+  const jumpButton = document.getElementById('hard-words');
+  jumpButton.addEventListener('click', () => {
+    const saved = state.sets[mode];
+    const finished = saved && !saved.review && saved.i >= saved.order.length;
+    launch(mode, Boolean(finished));
+  });
+  jumpButton.hidden = false;
+})();
+</script>
 </body></html>
